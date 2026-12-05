@@ -39,27 +39,17 @@ export function ServiceHero({ service }: { service: ServiceDetail }) {
         </div>
 
         <div className="w-full lg:col-span-5">
-          <div className="space-y-4 rounded-xl border border-[#141416]/10 bg-[#FAF9F7] p-4 shadow-[8px_8px_0_#D09AFC] sm:p-5">
-            <div className="flex items-center justify-between px-1">
-              <div className="flex items-center gap-1.5">
-                <span className="h-3 w-3 rounded-full border border-[#141416] bg-[#FAF9F7]" />
-                <span className="h-3 w-3 rounded-full border border-[#141416] bg-[#FAF9F7]" />
-                <span className="h-3 w-3 rounded-full border border-[#141416] bg-[#D09AFC]" />
-              </div>
-              <div className="rounded-full border border-[#141416] bg-white px-3 py-1 text-[11px] font-black text-[#141416] shadow-[2px_2px_0_#141416]">Останній проєкт</div>
-            </div>
-            {latest?.image ? (
-              <a
-                href={`/portfolio/${latest.id}/`}
-                aria-label={`Кейс: ${latest.title}`}
-                className="group relative block aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#141416]/10 bg-white shadow-[4px_4px_0_#141416] transition-[box-shadow,translate] motion-reduce:transition-none sm:aspect-[16/9]"
-              >
-                <img src={latest.image} alt={latest.title} className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none" />
-              </a>
-            ) : (
-              <div className="rounded-xl border border-[#141416]/10 bg-white p-6 text-center text-sm font-bold text-[#141416]/70">Останній реалізований кейс</div>
-            )}
-          </div>
+          {latest?.image ? (
+            <a
+              href={`/portfolio/${latest.id}/`}
+              aria-label={`Кейс: ${latest.title}`}
+              className="group relative block aspect-[16/10] w-full overflow-hidden rounded-xl bg-white sm:aspect-[16/9]"
+            >
+              <img src={latest.image} alt={latest.title} className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none" />
+            </a>
+          ) : (
+            <div className="rounded-xl border border-[#141416]/10 bg-white p-6 text-center text-sm font-bold text-[#141416]/70">Останній реалізований кейс</div>
+          )}
         </div>
       </div>
     </section>
