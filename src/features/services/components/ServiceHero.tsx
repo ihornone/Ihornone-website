@@ -34,7 +34,6 @@ export function ServiceHero({ service }: { service: ServiceDetail }) {
           )}
           <div className="flex w-full flex-col items-stretch gap-3 pt-2 sm:w-auto sm:flex-row sm:items-center sm:gap-4">
             <Btn href="https://t.me/ihornone" external className="w-full sm:w-auto">Написати в Telegram</Btn>
-            <Btn href="https://t.me/ihornone" external variant="outline" className="w-full sm:w-auto">Швидка консультація</Btn>
           </div>
         </div>
 
