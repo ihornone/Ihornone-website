@@ -85,7 +85,7 @@ export function Hero() {
             <img
               src="/images/hero-krok-mockup.png"
               alt="KROK by Sandra — освітня платформа"
-              className="w-full max-w-[680px] rounded-xl object-contain shadow-lg"
+              className="w-full max-w-[680px] rounded-xl object-contain"
             />
           </motion.div>
         </div>
