@@ -1,5 +1,6 @@
 import { MokiMorpher } from '../../../shared/components/moki'
 import { ArrowButton } from '../../../components/ui'
+import { motion } from 'motion/react'
 import { Clock as ClockIcon, Layers as LayersIcon, ShieldCheck as ShieldCheckIcon } from 'lucide-react'
 import { HighlightTag } from '../../../components/ui/tag'
 
@@ -75,13 +76,18 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="flex justify-center lg:col-span-6">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="flex justify-center lg:col-span-6"
+          >
             <img
               src="/images/hero-krok-mockup.png"
               alt="KROK by Sandra — освітня платформа"
-              className="w-full max-w-[680px] rounded-xl object-contain"
+              className="w-full max-w-[680px] rounded-xl object-contain shadow-lg"
             />
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

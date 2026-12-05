@@ -99,16 +99,17 @@ export function BriefDialog({ open, onOpenChange }: BriefDialogProps) {
           <p className="m-0 text-sm text-[#141416]/70">
             Найближчим часом зв&apos;яжуся з вами.
           </p>
-          <ArrowButton
-            variant="lilac"
+          <button
+            type="button"
             onClick={() => {
               setStatus('idle')
               onOpenChange(false)
             }}
             data-numo-event="brief_close"
+            className="inline-flex cursor-pointer items-center justify-center rounded-xl border border-[#141416]/15 bg-[#FAF9F7] px-5 py-2.5 text-sm font-bold text-[#141416] transition-colors hover:bg-[#141416] hover:text-white"
           >
             Закрити
-          </ArrowButton>
+          </button>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4">

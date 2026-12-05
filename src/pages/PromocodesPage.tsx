@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { motion } from 'motion/react'
 import { fetchPromocodesFromSheets, type SheetPromoCode } from '../shared/lib/google-sheets'
 
 export function PromocodesPage() {
@@ -26,10 +27,15 @@ export function PromocodesPage() {
   return (
     <section className="min-h-screen w-full px-4 pt-28 pb-16 sm:px-8 sm:pt-36 sm:pb-24 lg:px-12 xl:px-16">
       <div className="grid w-full max-w-4xl grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
-        {promos.map((promo) => (
-          <article
+        {promos.map((promo, i) => (
+          <motion.article
             key={promo.code}
-            className="flex flex-col justify-between gap-4 rounded-xl border border-[#141416]/12 bg-white p-5 sm:p-6"
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.35, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
+            whileHover={{ y: -2 }}
+            className="flex flex-col justify-between gap-4 rounded-xl border border-[#141416]/12 bg-white p-5 shadow-sm transition-shadow hover:shadow-md sm:p-6"
           >
             <div className="flex items-center justify-between gap-3">
               <code className="font-mono text-lg font-black tracking-wider text-[#141416]">
@@ -48,7 +54,7 @@ export function PromocodesPage() {
             <p className="m-0 text-sm text-[#141416]/75">
               Знижка {promo.discountPercent}%{promo.description ? ` — ${promo.description}` : ''}
             </p>
-          </article>
+          </motion.article>
         ))}
       </div>
     </section>
