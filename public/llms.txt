@@ -1,0 +1,21 @@
+# ihornone
+
+> Full-cycle development of web platforms, Telegram bots, and mobile apps directly with the code author.
+
+## Services
+- Web platforms & landing pages (from 6,000 UAH, 14–28 days MVP)
+- Telegram bots & Mini Apps (WebApp)
+- Mobile applications (React Native / Expo)
+
+## Guarantees
+- Direct communication with the developer
+- Full source code ownership in client's GitHub
+- 30-day code warranty
+
+## Links
+- Website: https://www.ihornone.site
+- Portfolio: https://www.ihornone.site/portfolio/
+- Services: https://www.ihornone.site/services/
+- Blog: https://www.ihornone.site/blog/
+- Telegram: https://t.me/ihornone
+- Email: hello@ihornone.site

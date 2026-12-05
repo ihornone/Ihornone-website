@@ -99,6 +99,26 @@ export default function App() {
 
   const blogMatch = path.startsWith('/blog/') ? path.slice('/blog/'.length) : null
 
+  useEffect(() => {
+    const titles: Record<string, string> = {
+      '/': 'ihornone — Розробка сайтів, Telegram-ботів та мобільних додатків',
+      '/services': 'Послуги — ihornone',
+      '/portfolio': 'Портфоліо — ihornone',
+      '/about': 'Про мене — ihornone',
+      '/reviews': 'Відгуки — ihornone',
+      '/blog': 'Блог — ihornone',
+      '/promocodes': 'Промокоди — ihornone',
+      '/privacy': 'Політика конфіденційності — ihornone',
+    }
+    if (matchedService) {
+      document.title = `${matchedService.shortTitle} — ihornone`
+    } else if (matchedProject) {
+      document.title = `${matchedProject.title} — ihornone`
+    } else {
+      document.title = titles[path] ?? 'ihornone'
+    }
+  }, [path, matchedService, matchedProject])
+
   const renderPage = () => {
     if (path === '/') return <HomePage />
     if (path === '/services') return <ServicesPage />
