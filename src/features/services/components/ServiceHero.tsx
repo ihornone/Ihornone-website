@@ -43,9 +43,9 @@ export function ServiceHero({ service }: { service: ServiceDetail }) {
             <a
               href={`/portfolio/${latest.id}/`}
               aria-label={`Кейс: ${latest.title}`}
-              className="group relative block aspect-[16/10] w-full overflow-hidden rounded-xl bg-white sm:aspect-[16/9]"
+              className="group block w-full overflow-hidden rounded-xl"
             >
-              <img src={latest.image} alt={latest.title} className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none" />
+              <img src={latest.image} alt={latest.title} className="h-auto w-full transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none" />
             </a>
           ) : (
             <div className="rounded-xl border border-[#141416]/10 bg-white p-6 text-center text-sm font-bold text-[#141416]/70">Останній реалізований кейс</div>
