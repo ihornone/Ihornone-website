@@ -26,13 +26,13 @@ export function ServiceHero({ service }: { service: ServiceDetail }) {
           </span>
           <h1 className="m-0 text-3xl font-black leading-[1.13] tracking-[-0.035em] text-[#141416] sm:text-4xl lg:text-[48px] xl:text-[52px]">{h1}</h1>
           <p className="m-0 max-w-2xl text-sm font-medium leading-relaxed text-[#141416]/85 sm:text-base lg:text-lg">{service.description}</p>
-          {startingPrice && (
-            <div className="inline-flex items-center gap-2.5 rounded-xl border border-[#141416]/10 bg-[#FAF9F7] px-4 py-2 text-sm font-black text-[#141416] sm:text-base">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#141416]/60">Вартість:</span>
-              <span>{startingPrice}</span>
-            </div>
-          )}
-          <div className="flex w-full flex-col items-stretch gap-3 pt-2 sm:w-auto sm:flex-row sm:items-center sm:gap-4">
+          <div className="flex w-full flex-wrap items-center gap-3 pt-2 sm:gap-4">
+            {startingPrice && (
+              <div className="inline-flex items-center gap-2.5 rounded-xl border border-[#141416]/10 bg-[#FAF9F7] px-4 py-2.5 text-sm font-black text-[#141416] sm:text-base">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#141416]/60">Вартість:</span>
+                <span>{startingPrice}</span>
+              </div>
+            )}
             <Btn href="https://t.me/ihornone" external className="w-full sm:w-auto">Написати в Telegram</Btn>
           </div>
         </div>
