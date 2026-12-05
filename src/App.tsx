@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { MotionConfig } from 'motion/react'
+import { motion, MotionConfig } from 'motion/react'
 import { Footer, Navbar } from './components/layout'
 import { BentoServices } from './features/home/components/BentoServices'
 import { CasesSection } from './features/home/components/CasesSection'
@@ -102,10 +102,18 @@ export default function App() {
   }
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion="never">
       <div id="top" className="flex min-h-screen flex-col bg-canvas text-ink">
         <Navbar currentPath={path} />
-        <main className="flex-1">{renderPage()}</main>
+        <motion.main
+          key={path}
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          className="flex-1"
+        >
+          {renderPage()}
+        </motion.main>
         <Footer />
         <MokiCornerWidget />
       </div>
