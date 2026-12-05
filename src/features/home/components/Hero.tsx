@@ -9,7 +9,12 @@ export function Hero() {
     <section className="relative flex w-full items-center overflow-hidden border-b border-[#141416]/10 bg-[#FAF9F7] pt-24 pb-12 sm:pt-28 sm:pb-20 lg:min-h-[84dvh] lg:py-28">
       <div className="relative z-10 mx-auto w-full max-w-[1600px] px-4 sm:px-8 lg:px-12 xl:px-16">
         <div className="grid grid-cols-1 items-center gap-10 sm:gap-12 lg:grid-cols-12">
-          <div className="flex flex-col items-start text-left lg:col-span-6">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col items-start text-left lg:col-span-6"
+          >
             <h1 className="m-0 text-balance text-[32px] font-extrabold leading-[1.16] tracking-[-0.035em] text-[#141416] sm:text-5xl lg:text-[54px] xl:text-[60px]">
               <span>Розробляю сайти</span>{' '}
               <span
@@ -74,7 +79,7 @@ export function Hero() {
                 <span>30 днів гарантії</span>
               </span>
             </div>
-          </div>
+          </motion.div>
 
           <motion.div
             initial={{ opacity: 0, y: 18 }}

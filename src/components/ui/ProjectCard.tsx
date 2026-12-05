@@ -1,9 +1,17 @@
+import { motion } from 'motion/react'
 import type { ProjectDetail } from '../../data/projects'
 import { ArrowButton } from './ArrowButton'
 
 export function ProjectCard({ project }: { project: ProjectDetail }) {
   return (
-    <div className="flex flex-col justify-between overflow-hidden rounded-xl border border-[#141416]/10 bg-[#FAF9F7] text-[#141416]">
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+      whileHover={{ y: -3 }}
+      className="flex flex-col justify-between overflow-hidden rounded-xl border border-[#141416]/10 bg-[#FAF9F7] text-[#141416] shadow-sm transition-shadow hover:shadow-md"
+    >
       <div>
         {project.image && (
           <div className="aspect-[16/10] w-full overflow-hidden rounded-b-xl bg-[#141416]">
@@ -34,6 +42,6 @@ export function ProjectCard({ project }: { project: ProjectDetail }) {
           Детальніше про кейс
         </ArrowButton>
       </div>
-    </div>
+    </motion.div>
   )
 }

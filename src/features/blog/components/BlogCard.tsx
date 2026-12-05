@@ -1,14 +1,20 @@
 import { Clock } from 'lucide-react'
+import { motion } from 'motion/react'
 import { formatPostDate } from '../format'
 import type { BlogPost } from '../posts'
 
 export function BlogCard({ post }: { post: BlogPost }) {
   return (
-    <a
+    <motion.a
       href={`/blog/${post.id}/`}
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+      whileHover={{ y: -3 }}
       className="group block h-full rounded-xl no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D09AFC]"
     >
-      <article className="relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-[#141416]/10 bg-white p-6 transition-all duration-300 motion-reduce:transition-none md:p-8">
+      <article className="relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-[#141416]/10 bg-white p-6 shadow-sm transition-all duration-300 hover:shadow-md motion-reduce:transition-none md:p-8">
         <div className="flex flex-1 flex-col space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="inline-block rounded-xl bg-[#141416] px-3 py-1 text-[11px] font-black uppercase tracking-wider text-white">
@@ -46,6 +52,6 @@ export function BlogCard({ post }: { post: BlogPost }) {
           </span>
         </div>
       </article>
-    </a>
+    </motion.a>
   )
 }
