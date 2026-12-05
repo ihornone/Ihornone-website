@@ -32,7 +32,7 @@ export async function appendLeadToSheets(payload: SheetLeadPayload): Promise<boo
   try {
     const res = await fetch(WEBHOOK_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({
         action: 'add_lead',
         secret: WEBHOOK_SECRET || '',
