@@ -1,0 +1,381 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    min-height: 100%;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@keyframes nav-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes nav-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+.arrow-button {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  border-color: var(--color-line);
+  transition:
+    transform 150ms var(--ease-out),
+    background-color 240ms var(--ease-out),
+    border-color 240ms var(--ease-out),
+    color 240ms var(--ease-out);
+}
+
+.arrow-button:active {
+  transform: scale(0.97);
+}
+
+.arrow-button__label {
+  transform: translateX(0);
+  transition: transform 280ms var(--ease-out);
+}
+
+.arrow-button__track {
+  transform: translateX(100%);
+  transition: transform 280ms var(--ease-out);
+}
+
+.arrow-button__icon {
+  background-color: var(--color-ink);
+  color: var(--color-surface);
+  transition:
+    background-color 240ms var(--ease-out),
+    color 240ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .arrow-button:hover {
+    background-color: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-surface);
+  }
+
+  .arrow-button:hover .arrow-button__label {
+    transform: translateX(2.25rem);
+  }
+
+  .arrow-button--sm:hover .arrow-button__label {
+    transform: translateX(1.75rem);
+  }
+
+  .arrow-button:hover .arrow-button__track {
+    transform: translateX(0);
+  }
+
+  .arrow-button:hover .arrow-button__icon {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+  }
+}
+
+.navbar-pocket {
+  transition: box-shadow 260ms var(--ease-out);
+}
+
+.navbar-pocket--scrolled {
+  box-shadow:
+    0 10px 30px -8px rgba(26, 25, 23, 0.1),
+    0 2px 8px -2px rgba(26, 25, 23, 0.05);
+}
+
+.navbar-dropdown {
+  transform-origin: top left;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px) scale(0.96);
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out),
+    visibility 180ms var(--ease-out);
+}
+
+.group:hover > .navbar-dropdown,
+.group:focus-within > .navbar-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow-button:active {
+    transform: none;
+  }
+
+  .arrow-button__label,
+  .arrow-button__track {
+    transition: none;
+  }
+
+  .arrow-button:hover .arrow-button__label,
+  .arrow-button--sm:hover .arrow-button__label {
+    transform: translateX(0);
+  }
+
+  .arrow-button:hover .arrow-button__track {
+    transform: translateX(100%);
+  }
+
+  .navbar-dropdown {
+    transform: none;
+    transition:
+      opacity 150ms ease,
+      visibility 150ms ease;
+  }
+
+  .group:hover > .navbar-dropdown,
+  .group:focus-within > .navbar-dropdown {
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ihn-blog: markdown typography (appended) */
+.ihn-md-prose h2 {
+  font-size: 1.625rem;
+  line-height: 1.3;
+  font-weight: 900;
+  color: #141416;
+  letter-spacing: -0.02em;
+  margin-top: 2.25rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(98, 58, 45, 0.1);
+}
+@media (min-width: 640px) {
+  .ihn-md-prose h2 {
+    font-size: 1.875rem;
+  }
+}
+
+.ihn-md-prose h3 {
+  font-size: 1.25rem;
+  line-height: 1.4;
+  font-weight: 900;
+  color: #141416;
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+@media (min-width: 640px) {
+  .ihn-md-prose h3 {
+    font-size: 1.4rem;
+  }
+}
+
+.ihn-md-prose p {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  color: rgba(42, 30, 30, 0.9);
+  line-height: 1.75;
+}
+
+.ihn-md-prose strong {
+  font-weight: 900;
+  color: #141416;
+}
+
+.ihn-md-prose ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-top: 1rem;
+  margin-bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.ihn-md-prose ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin-top: 1rem;
+  margin-bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.ihn-md-prose li {
+  line-height: 1.65;
+  color: rgba(42, 30, 30, 0.9);
+}
+
+.ihn-md-prose li strong {
+  color: #141416;
+}
+
+.ihn-md-prose blockquote {
+  margin: 2rem 0;
+  padding: 1.25rem 1.5rem;
+  background-color: #FAF9F7;
+  border-left: 4px solid #D09AFC;
+  border-radius: 0 16px 16px 0;
+  color: #141416;
+}
+.ihn-md-prose blockquote p {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.6;
+  color: #141416;
+}
+
+.ihn-md-prose hr {
+  border: none;
+  border-top: 1px solid rgba(98, 58, 45, 0.12);
+  margin: 2.5rem 0;
+}
+
+.ihn-md-prose a {
+  color: #9333EA;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 700;
+  transition: color 0.15s ease;
+}
+.ihn-md-prose a:hover {
+  color: #D09AFC;
+}
+
+.ihn-md-prose code {
+  background-color: #FAF9F7;
+  padding: 0.2rem 0.45rem;
+  border-radius: 6px;
+  font-size: 0.9em;
+  font-weight: 700;
+  color: #141416;
+  border: 1px solid rgba(98, 58, 45, 0.12);
+}
+
+/* Fenced code blocks (Shiki) — the inline-code chrome above must not
+   double up inside the highlighted <pre>. */
+.ihn-md-prose pre {
+  margin: 1.5rem 0;
+  padding: 1.25rem 1.5rem;
+  border-radius: 16px;
+  font-size: 0.9rem;
+  overflow-x: auto;
+}
+
+.ihn-md-prose pre code {
+  background-color: transparent;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  font-weight: 400;
+}
+
+/* Comparison tables — the inline-block display lets the table hug its
+   content and scroll sideways on narrow screens instead of breaking the
+   article card. */
+.ihn-md-prose table {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-top: 1.5rem;
+  margin-bottom: 1.75rem;
+  border: 1px solid rgba(98, 58, 45, 0.12);
+  border-radius: 16px;
+  background-color: #FAF9F7;
+}
+
+.ihn-md-prose thead {
+  background-color: #FAF9F7;
+}
+
+.ihn-md-prose th {
+  text-align: left;
+  font-weight: 900;
+  color: #141416;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid rgba(98, 58, 45, 0.15);
+  white-space: nowrap;
+}
+
+.ihn-md-prose td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid rgba(98, 58, 45, 0.08);
+  color: rgba(42, 30, 30, 0.85);
+  vertical-align: top;
+  line-height: 1.6;
+}
+
+/* Keeps the columns readable on phones — the table scrolls sideways
+   instead of squeezing every cell into a narrow column. */
+.ihn-md-prose th,
+.ihn-md-prose td {
+  min-width: 150px;
+}
+
+.ihn-md-prose th + th,
+.ihn-md-prose td + td {
+  border-left: 1px solid rgba(98, 58, 45, 0.08);
+}
+
+.ihn-md-prose tbody tr:last-child td {
+  border-bottom: none;
+}
+
+@media (min-width: 640px) {
+  .ihn-md-prose table {
+    display: table;
+  }
+}
