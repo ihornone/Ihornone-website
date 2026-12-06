@@ -1,0 +1,8 @@
+export { AboutHero } from './components/AboutHero'
+export { AboutStats } from './components/AboutStats'
+export { WhyMe } from './components/WhyMe'
+export { FeaturedWorks } from './components/FeaturedWorks'
+export { ComparisonTable } from './components/ComparisonTable'
+export { CodeGuarantee } from './components/CodeGuarantee'
+export { TechStack } from './components/TechStack'
+export { AboutWorkflow } from './components/AboutWorkflow'

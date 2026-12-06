@@ -1,0 +1,39 @@
+# ihornone — Ігор Пелих (Full-Stack Developer)
+
+> Повний цикл розробки веб-платформ, Telegram-ботів (та Mini Apps) і кросплатформних мобільних додатків напряму з автором коду. Без агентських націнок і менеджерів. Запуск MVP за 14–28 днів, 100% передача коду у ваш GitHub, 30 днів гарантії.
+
+## Services & Starting Prices (UAH)
+- [Веб-сайти та платформи](https://www.ihornone.site/services/websites/): від 6 000 грн (лендінги, корпоративні сайти, SaaS-платформи, SEO + GEO оптимізація, CMS, оплати Monobank/LiqPay/Stripe)
+- [Telegram-боти & WebApps](https://www.ihornone.site/services/telegram-bots/): від 7 500 грн (автоматизація продажів, прийом оплат 24/7, CRM-інтеграції, AI-консультанти, Telegram Mini Apps)
+- [Мобільні додатки (iOS & Android)](https://www.ihornone.site/services/mobile-apps/): від 18 500 грн (React Native / Expo, єдина кодова база під iOS і Android, push-сповіщення, публікація в App Store та Google Play)
+- [Детальний прайс (Markdown)](https://www.ihornone.site/pricing.md): структуровані тарифи, терміни та склад робіт
+
+## Key Case Studies
+- [KROK by Sandra](https://www.ihornone.site/portfolio/web-krok-platform/): освітня веб-платформа для підготовки медиків із ШІ-асистентом та автооплатою 24/7 (28 днів)
+- [SEMBUD](https://www.ihornone.site/portfolio/web-sembud/): корпоративний сайт будівельної компанії з каталогом та CMS (14 днів)
+- [Expo Marketplace](https://www.ihornone.site/portfolio/mobile-expo-marketplace/): кросплатформний мобільний маркетплейс на React Native / Expo (24 дні)
+- [Усі кейси портфоліо](https://www.ihornone.site/portfolio/)
+
+## Key Articles
+- [Скільки коштує сайт у 2026 році](https://www.ihornone.site/blog/skilky-koshtuye-sajt/)
+- [MVP за 2–4 тижні](https://www.ihornone.site/blog/mvp-za-2-4-tyzhni/)
+- [SEO vs GEO (AI-пошук)](https://www.ihornone.site/blog/seo-vs-geo/)
+- [Telegram WebApp vs мобільний додаток](https://www.ihornone.site/blog/telegram-webapp-vs-mobile-app/)
+- [Усі статті блогу](https://www.ihornone.site/blog/)
+
+## Guarantees & Process
+- Перший робочий прототип: на 5–7 день
+- Реліз MVP: 14–28 днів
+- Комунікація: напряму з розробником у Telegram (відповідь до 15 хв)
+- Права на код: 100% у вашому GitHub з 1-го дня
+- Гарантія: 30 днів безкоштовної підтримки та фіксів після релізу
+- NDA: за потреби
+
+## Contacts
+- Website: https://www.ihornone.site/
+- About: https://www.ihornone.site/about/
+- Reviews: https://www.ihornone.site/reviews/
+- Telegram: https://t.me/ihornone
+- Email: hello@ihornone.site
+- GitHub: https://github.com/ihornone
+- Location: Lviv, Ukraine (remote worldwide)

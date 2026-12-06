@@ -1,0 +1,7 @@
+export { projectsFor } from './components/projectsFor'
+export { ServiceHero } from './components/ServiceHero'
+export { ServiceIncludes } from './components/ServiceIncludes'
+export { ServiceCases } from './components/ServiceCases'
+export { ServicePricing } from './components/ServicePricing'
+export { ServiceProcess } from './components/ServiceProcess'
+export { ServiceFaq } from './components/ServiceFaq'
